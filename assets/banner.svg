@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="230" viewBox="0 0 1000 230" role="img" aria-labelledby="title desc">
+  <title id="title">Panduru Venkata Rohith</title>
+  <desc id="desc">AI and machine learning engineering. A circuit draws into an RP monogram.</desc>
+  <style>
+    .trace { stroke-dasharray: 24 750; animation: run 6s linear infinite; }
+    @keyframes run { from { stroke-dashoffset: 25 } to { stroke-dashoffset: -750 } }
+    @media (prefers-reduced-motion: reduce) { .trace { animation: none; } }
+  </style>
+  <rect x="1" y="1" width="998" height="228" rx="20" fill="#101a2a" stroke="#284153" stroke-width="2"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M624 156h54l36-41h33m100 40h56l25-27h29" stroke="#314f63" stroke-width="2"/>
+    <path d="M624 156h54l36-41h33m100 40h56l25-27h29" class="trace" stroke="#70e4d8" stroke-width="3"/>
+    <circle cx="624" cy="156" r="5" fill="#70e4d8"/>
+    <circle cx="957" cy="128" r="5" fill="#e8a846"/>
+    <path d="M758 161V69h45q27 0 27 23t-27 23h-45m37 0 44 46M847 161V69h39q26 0 26 23t-26 23h-39" stroke="#70e4d8" stroke-width="8"/>
+  </g>
+  <text x="50" y="65" fill="#70e4d8" font-family="monospace" font-size="16" letter-spacing="3">AI / ML ENGINEERING</text>
+  <text x="48" y="123" fill="#f1f6ff" font-family="system-ui, sans-serif" font-size="42" font-weight="700">Panduru Venkata Rohith</text>
+  <text x="50" y="168" fill="#b5c6d5" font-family="system-ui, sans-serif" font-size="23">Agents · Python backends · Evaluation</text>
+</svg>
