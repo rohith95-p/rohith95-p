@@ -20,11 +20,11 @@ a:hover { color: white; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 [hidden] { display: none !important; }
 .wrap { width: min(1100px, calc(100% - 3rem)); margin: auto; }
-.top, .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.3rem 0; }
+.top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.3rem 0; }
 .top { border-bottom: 1px solid var(--edge); }
-.top nav, .foot nav, .links { display: flex; flex-wrap: wrap; gap: .7rem 1.35rem; }
-.top a, .foot a { color: var(--muted); text-decoration: none; }
-.top a:hover, .foot a:hover { color: var(--text); }
+.top nav, .links { display: flex; flex-wrap: wrap; gap: .7rem 1.35rem; }
+.top a { color: var(--muted); text-decoration: none; }
+.top a:hover { color: var(--text); }
 .wordmark { font-weight: 750; color: var(--text) !important; }
 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem,5vw,4rem); align-items: center; min-height: 31rem; padding-block: 3rem; }
 h1, h2, h3, p { margin: 0; }
@@ -76,7 +76,12 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 0; }
 .chart, #netra-output, .goal-preview { display: grid; gap: .5rem; padding: .95rem; background: #0a101c; border-radius: .75rem; border: 1px solid var(--edge); }
 .chart svg { display: block; width: 100%; height: auto; }
 progress { width: 100%; accent-color: #f1ce91; }
-.foot { border-top: 1px solid var(--edge); color: var(--muted); }
+.console { padding: clamp(1rem, 3.4vw, 2rem); max-width: 48rem; }
+.console form, .command-list { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.console input { min-width: 7rem; flex: 1; border: 1px solid var(--edge); background: var(--surface); color: var(--text); padding: .55rem .7rem; border-radius: .5rem; }
+.command-list { margin-top: .85rem; font-family: ui-monospace, monospace; font-size: .85rem; }
+.console-result { border-top: 1px solid var(--edge); margin-top: .95rem; min-height: 6rem; }
+.console-result .links { margin-top: .6rem; font-size: .9rem; }
 @media (max-width: 960px) {
   .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="280" viewBox="0 0 920 280" role="img" aria-labelledby="title desc">
+  <title id="title">Rohith’s developer console</title>
+  <desc id="desc">A clickable preview of the portfolio console. Explore Rohith’s projects, stack, and contact links.</desc>
+  <rect width="920" height="280" rx="16" fill="#101827"/>
+  <path d="M1 55h918" stroke="#303a52"/>
+  <circle cx="33" cy="29" r="5" fill="#8fe0c0"/>
+  <text x="49" y="34" fill="#ccc0e1" font-family="monospace" font-size="14">rohith95-p / workbench</text>
+  <g font-family="monospace">
+    <text x="33" y="92" fill="#8fe0c0" font-size="14">❯ whoami</text>
+    <text x="33" y="124" fill="#f3edfd" font-size="21" font-weight="bold">Rohith Panduru</text>
+    <text x="33" y="151" fill="#c9bfdb" font-size="15">Software developer · B.Tech. AI/ML student</text>
+    <text x="33" y="199" fill="#8fe0c0" font-size="14">❯ projects</text>
+    <text x="33" y="228" fill="#e6d3fb" font-size="15">Patchwright · Ultra Core · NETRA · Cyber Creepers</text>
+  </g>
+  <g font-family="system-ui,sans-serif">
+    <rect x="652" y="79" width="235" height="168" rx="12" fill="#1c2440" stroke="#42385e"/>
+    <text x="673" y="109" fill="#f3edfd" font-size="15" font-weight="700">Try a command</text>
+    <text x="673" y="137" fill="#c9bfdb" font-size="13">whoami · projects</text>
+    <text x="673" y="158" fill="#c9bfdb" font-size="13">stack · contact</text>
+    <rect x="673" y="180" width="194" height="44" rx="22" fill="#dfc2ff"/>
+    <text x="770" y="207" text-anchor="middle" fill="#1e1531" font-size="14" font-weight="700">Open console →</text>
+  </g>
+</svg>

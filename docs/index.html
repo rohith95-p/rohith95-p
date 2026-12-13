@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore and try software projects by Rohith Panduru.">
   <title>Rohith Panduru · Developer Workbench</title>
-  <link rel="stylesheet" href="workbench.css?v=2">
+  <link rel="stylesheet" href="workbench.css?v=3">
   <script src="lab.js" defer></script>
   <script src="workbench.js?v=2" defer></script>
+  <script src="console.js" defer></script>
 </head>
 <body>
 <header class="top wrap">
@@ -15,6 +16,7 @@
   <nav aria-label="Main">
     <a href="#gallery">Projects</a>
     <a href="#lab">Workbench</a>
+    <a href="#console">Console</a>
     <a href="https://github.com/rohith95-p#contributions">Activity ↗</a>
     <a href="https://github.com/rohith95-p">GitHub ↗</a>
   </nav>
@@ -153,14 +155,37 @@ The choice function’s exception reaches the caller.</code></pre></div></articl
       </div>
     </article>
   </section>
+  <section id="console" class="section" aria-labelledby="console-title">
+    <h2 id="console-title">Developer console</h2>
+    <p class="section-copy">Explore my projects, tools, and contact links through the portfolio console.</p>
+    <div class="terminal console">
+      <form id="console-form">
+        <label for="command">Command</label>
+        <input id="command" name="command" placeholder="help" maxlength="30" spellcheck="false" autocomplete="off">
+        <button type="submit">Run</button>
+      </form>
+      <div class="command-list" role="group" aria-label="Available commands">
+        <button type="button" data-command="whoami">whoami</button>
+        <button type="button" data-command="projects">projects</button>
+        <button type="button" data-command="stack">stack</button>
+        <button type="button" data-command="contact">contact</button>
+      </div>
+      <div id="console-result" class="console-result" aria-live="polite">
+        <pre id="console-text">Rohith Panduru
+Software developer and B.Tech. AI/ML student.</pre>
+        <div id="console-links" class="links"></div>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p class="section-copy">I’m interested in internships where I can build Python services or AI tools.</p>
+    <nav class="links" aria-label="Find me online">
+      <a class="cta" href="https://www.linkedin.com/in/panduru-venkata-rohith-15440b333/">LinkedIn ↗</a>
+      <a class="cta" href="https://huggingface.co/rohith-panduru">Hugging Face ↗</a>
+      <a class="cta" href="https://github.com/rohith95-p">GitHub ↗</a>
+    </nav>
+  </section>
 </main>
-<footer class="wrap foot">
-  <span>Rohith Panduru</span>
-  <nav aria-label="Find me online">
-    <a href="https://github.com/rohith95-p">GitHub ↗</a>
-    <a href="https://www.linkedin.com/in/panduru-venkata-rohith-15440b333/">LinkedIn ↗</a>
-    <a href="https://huggingface.co/rohith-panduru">Hugging Face ↗</a>
-  </nav>
-</footer>
 </body>
 </html>
