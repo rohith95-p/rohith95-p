@@ -1,4 +1,14 @@
-[![Panduru Venkata Rohith. AI/ML engineering. Build, test, and measure.](assets/banner.svg)](#selected-projects)
+<p align="center">
+  <a href="#selected-projects">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg">
+      <img alt="Hey, I'm Rohith Panduru. AI/ML engineering student." src="assets/profile-light.svg" width="1000">
+    </picture>
+  </a>
+</p>
+
+**Explore** · [Projects](#selected-projects) · [Tech stack](#what-i-work-with) · [Coursework](#selected-coursework) · [Contributions](https://github.com/rohith95-p#js-contribution-activity-description)
 
 I’m Rohith, a B.Tech. AI/ML student at Universal AI University. I build Python services and AI agents, then test how they behave when the inputs, tools, or assumptions change.
 
@@ -31,7 +41,9 @@ Led backend work on FastAPI services for profiles, appointments and communicatio
 
 ## What I work with
 
-Python, SQL, MQL5, FastAPI, PostgreSQL, Supabase, pytest, GitHub Actions, TensorFlow/Keras and retrieval-augmented generation.
+- **AI and data** · Python, TensorFlow/Keras, scikit-learn, RAG and agent evaluation
+- **Backend** · FastAPI, PostgreSQL, Supabase and WebSockets
+- **Verification** · pytest, GitHub Actions, MQL5 and native MT5 tests
 
 ## Selected coursework
 

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="264" viewBox="0 0 1000 264" role="img" aria-labelledby="title desc">
+  <title id="title">Hey, I'm Rohith Panduru</title>
+  <desc id="desc">AI/ML engineering student. Python backends, AI agents, and evaluation.</desc>
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#2B5762" opacity=".52"/></pattern>
+    <clipPath id="reveal"><rect class="reveal" x="50" y="160" width="580" height="40"/></clipPath>
+  </defs>
+  <style>
+    .reveal { animation: reveal 1.6s steps(28,end) both; }
+    .signal { stroke-dasharray: 20 240; animation: signal 4.5s linear 2; }
+    @keyframes reveal { from { width: 0; } to { width: 580px; } }
+    @keyframes signal { from { stroke-dashoffset: 22; } to { stroke-dashoffset: -238; } }
+    @media (prefers-reduced-motion: reduce) { .reveal,.signal { animation: none; } }
+  </style>
+  <rect x="1" y="1" width="998" height="262" rx="21" fill="#101721" stroke="#2D3C4B" stroke-width="2"/>
+  <rect x="663" y="23" width="306" height="215" rx="14" fill="url(#dots)"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="51" y="65" fill="#65E2CF" font-family="monospace" font-weight="bold" font-size="16" letter-spacing="2">AI / ML ENGINEERING STUDENT</text>
+    <text x="49" y="126" fill="#F4F8FC" font-size="54" font-weight="700">Hey, I'm Rohith Panduru</text>
+    <text x="52" y="187" fill="#B8C9D9" font-family="monospace" font-size="22" clip-path="url(#reveal)">Python backends · AI agents · Evaluation</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="734" y="73" width="164" height="119" rx="14" fill="#101721" stroke="#2D3C4B" stroke-width="2"/>
+    <path d="M734 103h164" stroke="#2D3C4B" stroke-width="2"/>
+    <path d="M761 150l23-13 22 16 24-35 22 25h20" stroke="#2B5762" stroke-width="4"/>
+    <path class="signal" d="M761 150l23-13 22 16 24-35 22 25h20" stroke="#65E2CF" stroke-width="4"/>
+    <circle cx="759" cy="88" r="3.5" fill="#65E2CF"/>
+    <circle cx="771" cy="88" r="3.5" fill="#FFBD69"/>
+    <circle cx="872" cy="143" r="4.5" fill="#65E2CF"/>
+  </g>
+</svg>
