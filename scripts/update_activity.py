@@ -105,8 +105,8 @@ def main():
   <title id="title">GitHub contributions</title>
   <desc id="desc">Joined {joined}. {total} contributions in the last year. Current streak {current} days. Longest streak this year {longest} days. Top languages {languages}.</desc>
   <style>
-    .cell {{animation: reveal .5s ease var(--delay) 1 both;}}
-    @keyframes reveal {{from {{opacity: .15;}} to {{opacity: 1;}}}}
+    .cell {{animation: sweep 10s ease var(--delay) infinite;}}
+    @keyframes sweep {{0%, 100% {{opacity: .72;}} 7%, 80% {{opacity: 1;}}}}
     @media (prefers-reduced-motion: reduce) {{.cell {{animation: none;}}}}
   </style>
   <rect width="920" height="300" rx="16" fill="#101827"/>
