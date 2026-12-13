@@ -96,6 +96,36 @@ def contribution_trend(days):
     return "".join(bars)
 
 
+def contribution_trail(cells):
+    columns = {}
+    for column, row, count in cells:
+        columns.setdefault(column, {})[row] = count
+
+    route = []
+    previous = 3
+    for column, rows in columns.items():
+        entry = min(rows, key=lambda row: abs(row - previous))
+        if route and entry != previous:
+            step = 1 if entry > previous else -1
+            route.extend((column - 1, row) for row in range(previous + step, entry + step, step))
+        peak = max(rows.values())
+        target = max(rows, key=rows.get) if peak else min(rows, key=lambda row: abs(row - 3))
+        direction = 1 if target >= entry else -1
+        route.extend((column, row) for row in range(entry, target + direction, direction))
+        previous = target
+
+    # Follow each column and double back along the same route to avoid a visible reset.
+    route.extend(reversed(route[1:-1]))
+    stops = []
+    for index, (column, row) in enumerate(route):
+        position = 100 * index / len(route)
+        stops.append(f'{position:.4f}% {{transform:translate({38 + column * 16}px,'
+                     f'{378 + row * 13}px);}}')
+    column, row = route[0]
+    stops.append(f'100% {{transform:translate({38 + column * 16}px,{378 + row * 13}px);}}')
+    return "".join(stops)
+
+
 def streaks(days):
     counts = [count for _, count, _ in days]
     run = longest = 0
@@ -157,13 +187,15 @@ def main():
     offset = (date.fromisoformat(days[0][0]).weekday() + 1) % 7
     squares = []
     markers = []
-    for index, (day, _, level) in enumerate(days):
+    cells = []
+    for index, (day, count, level) in enumerate(days):
         week, weekday = divmod(index + offset, 7)
+        cells.append((week, weekday, count))
         x = 38 + week * 16
         day_date = date.fromisoformat(day)
         if day_date.day == 1:
             markers.append(f'<text x="{x}" y="365">{day_date:%b}</text>')
-        squares.append(f'<rect class="cell" style="--delay:{week * 58}ms" x="{x}" '
+        squares.append(f'<rect x="{x}" '
                        f'y="{378 + weekday*13}" width="12" height="9" rx="2" fill="{COLORS[level]}"/>')
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="510"
@@ -171,9 +203,9 @@ def main():
   <title id="title">GitHub stats and activity</title>
   <desc id="desc">Joined {joined}. {metrics_label}. {total} contributions in the last year. Current streak {current} days. Longest streak since joining {longest} days. Top languages {language_labels}.</desc>
   <style>
-    .cell {{animation: sweep 10s ease var(--delay) infinite;}}
-    @keyframes sweep {{0%, 100% {{opacity: .72;}} 7%, 80% {{opacity: 1;}}}}
-    @media (prefers-reduced-motion: reduce) {{.cell {{animation: none;}}}}
+    .trail {{animation: follow 17s steps(1, end) var(--lag) infinite;}}
+    @keyframes follow {{{contribution_trail(cells)}}}
+    @media (prefers-reduced-motion: reduce) {{.trail {{display: none;}}}}
   </style>
   <rect width="920" height="510" rx="16" fill="#101827"/>
   <text x="38" y="42" fill="#f2ebff" font-size="19" font-family="sans-serif"
@@ -196,13 +228,19 @@ def main():
   </g>
   <g fill="#baaccd" font-family="monospace" font-size="11">{"".join(markers)}</g>
   {"".join(squares)}
+  <g aria-hidden="true">
+    <rect class="trail" style="--lag:-1.1s" width="12" height="9" rx="2" fill="#ac82e7" opacity=".24"/>
+    <rect class="trail" style="--lag:-1.28s" width="12" height="9" rx="2" fill="#ac82e7" opacity=".44"/>
+    <rect class="trail" style="--lag:-1.46s" width="12" height="9" rx="2" fill="#dfc2ff" opacity=".72"/>
+    <rect class="trail" style="--lag:-1.64s" width="12" height="9" rx="2" fill="#8fe0c0"/>
+  </g>
   <text x="38" y="490" fill="#baaccd" font-family="monospace"
     font-size="11">GitHub public activity · Refreshed daily</text>
   <text x="883" y="490" text-anchor="end" fill="#baaccd" font-family="monospace"
     font-size="11">Less activity → More activity</text>
 </svg>
 '''
-    (ROOT / "assets" / "github-stats.svg").write_text(svg, encoding="utf-8")
+    (ROOT / "assets" / "github-activity-trail.svg").write_text(svg, encoding="utf-8")
     print(f"Updated {len(days)} days with {total} total contributions")
 
 

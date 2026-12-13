@@ -22,7 +22,7 @@
 
 ## Contributions
 
-[![GitHub stats and activity, including followers, public repositories, stars, forks, join date, streaks, and top languages.](assets/github-stats.svg)](https://github.com/rohith95-p#js-contribution-activity-description)
+[![GitHub stats and animated contribution trail, including followers, repositories, stars, forks, join date, streaks, and top languages.](assets/github-activity-trail.svg)](https://github.com/rohith95-p#js-contribution-activity-description)
 
 ## Developer console
 
