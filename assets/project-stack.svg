@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="226" viewBox="0 0 920 226" role="img" aria-labelledby="title">
+  <title id="title">Tools used across Patchwright, Ultra Core, NETRA, and Cyber Creepers</title>
+  <rect width="920" height="226" rx="16" fill="#101827"/>
+  <g fill="#192337" stroke="#303b54">
+    <rect x="22" y="22" width="430" height="84" rx="9"/>
+    <rect x="468" y="22" width="430" height="84" rx="9"/>
+    <rect x="22" y="120" width="430" height="84" rx="9"/>
+    <rect x="468" y="120" width="430" height="84" rx="9"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="17" font-weight="700">
+    <text x="42" y="54" fill="#d8b9fa">APIs and data</text>
+    <text x="488" y="54" fill="#8fe0c0">AI tooling</text>
+    <text x="42" y="152" fill="#eeb18e">Testing and delivery</text>
+    <text x="488" y="152" fill="#9cbcf7">Trading research and web UI</text>
+  </g>
+  <g font-family="monospace" font-size="15" fill="#e8e0f3">
+    <text x="42" y="83">Python · FastAPI · PostgreSQL · Supabase</text>
+    <text x="488" y="83">NVIDIA Nemotron · Nebius Token Factory</text>
+    <text x="42" y="181">pytest · Git · GitHub Actions</text>
+    <text x="488" y="181">MQL5 · MetaTrader 5 · React</text>
+  </g>
+</svg>

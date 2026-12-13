@@ -16,9 +16,13 @@
 | Switch patient and clinician roles to see how record access changes. I led backend work on profiles and appointments. | My first hackathon project paired a React dashboard with goal tracking, quantitative risk analysis, and AI personas. |
 | [Try the access simulator](https://rohith95-p.github.io/rohith95-p/?project=netra#lab) | [Try the dashboard preview](https://rohith95-p.github.io/rohith95-p/?project=cyber-creepers#lab) |
 
+## Project stack
+
+![Project stack: Python and FastAPI for backend development, PostgreSQL and Supabase for data, Nemotron and Nebius for AI, and pytest and GitHub Actions for testing.](assets/project-stack.svg)
+
 ## Contributions
 
-[![GitHub stats and activity, including followers, public repositories, stars, forks, join date, streaks, and top languages.](assets/activity.svg)](https://github.com/rohith95-p#js-contribution-activity-description)
+[![GitHub stats and activity, including followers, public repositories, stars, forks, join date, streaks, and top languages.](assets/github-stats.svg)](https://github.com/rohith95-p#js-contribution-activity-description)
 
 I’m a B.Tech. AI/ML student at Universal AI University. I work with Python, FastAPI, PostgreSQL, pytest, and GitHub Actions.
 

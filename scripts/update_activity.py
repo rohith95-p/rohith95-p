@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILE = "https://github.com/rohith95-p"
 API = "https://api.github.com/users/rohith95-p"
 COLORS = ("#19253b", "#3c3670", "#7059ab", "#ad83e6", "#ead0ff")
+LANG_COLORS = ("#c5a1fa", "#8fe0c0", "#eeb18e", "#9cbcf7", "#58627a")
 ARTIFACT_REPOS = {"rohith95-p", "cachetools-bugfix-demo"}
 
 
@@ -47,13 +48,52 @@ def get_json(url):
         return json.load(response)
 
 
-def language_summary(repositories):
+def language_breakdown(repositories):
     totals = Counter()
     for repository in repositories:
         if not repository["fork"] and repository["name"] not in ARTIFACT_REPOS:
             totals.update(get_json(repository["languages_url"]))
-    size = totals.total()
-    return "  ·  ".join(f"{name} {count / size:.0%}" for name, count in totals.most_common(4))
+    parts = totals.most_common(4)
+    remainder = totals.total() - sum(count for _, count in parts)
+    if remainder:
+        parts.append(("Other", remainder))
+    return [(name, count / totals.total()) for name, count in parts]
+
+
+def language_chart(parts):
+    rings = []
+    labels = []
+    offset = 0
+    for index, (name, share) in enumerate(parts):
+        color = LANG_COLORS[index]
+        y = 175 + 21 * index
+        length = 100 * share
+        rings.append(f'<circle cx="815" cy="212" r="38" fill="none" stroke="{color}" '
+                     f'stroke-width="12" pathLength="100" stroke-dasharray="{length:.4f} 100" '
+                     f'stroke-dashoffset="{-offset:.4f}" transform="rotate(-90 815 212)"/>')
+        labels.append(f'<circle cx="562" cy="{y - 4}" r="4" fill="{color}"/>'
+                      f'<text x="575" y="{y}">{escape(name)} {share:.0%}</text>')
+        offset += length
+    return "".join(rings + labels)
+
+
+def contribution_trend(days):
+    months = Counter()
+    for day, count, _ in days:
+        months[day[:7]] += count
+    peak = max(1, *months.values())
+    width = 428 / len(months)
+    bars = []
+    for index, (month, count) in enumerate(months.items()):
+        height = max(2, 74 * count / peak)
+        x = 53 + index * width
+        bars.append(f'<rect x="{x:.1f}" y="{244 - height:.1f}" width="{width - 5:.1f}" '
+                    f'height="{height:.1f}" rx="3" fill="#aa87e2"><title>{month}: {count}</title></rect>')
+        if index % 3 == 0:
+            label = date.fromisoformat(f"{month}-01").strftime("%b")
+            bars.append(f'<text x="{x:.1f}" y="265" fill="#baaed1" '
+                        f'font-family="monospace" font-size="10">{label}</text>')
+    return "".join(bars)
 
 
 def streaks(days):
@@ -112,7 +152,8 @@ def main():
             earlier_days.extend(row for row in read_calendar(f"?from={year}-01-01&to={year}-12-31")
                                 if joined_on.isoformat() <= row[0] < days[0][0])
     current, longest = streaks(earlier_days + days)
-    languages = escape(language_summary(repositories))
+    languages = language_breakdown(repositories)
+    language_labels = ", ".join(f"{escape(name)} {share:.0%}" for name, share in languages)
     offset = (date.fromisoformat(days[0][0]).weekday() + 1) % 7
     squares = []
     markers = []
@@ -121,40 +162,47 @@ def main():
         x = 38 + week * 16
         day_date = date.fromisoformat(day)
         if day_date.day == 1:
-            markers.append(f'<text x="{x}" y="185">{day_date:%b}</text>')
+            markers.append(f'<text x="{x}" y="365">{day_date:%b}</text>')
         squares.append(f'<rect class="cell" style="--delay:{week * 58}ms" x="{x}" '
-                       f'y="{198 + weekday*13}" width="12" height="9" rx="2" fill="{COLORS[level]}"/>')
+                       f'y="{378 + weekday*13}" width="12" height="9" rx="2" fill="{COLORS[level]}"/>')
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="366"
-  viewBox="0 0 920 366" role="img" aria-labelledby="title desc">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="510"
+  viewBox="0 0 920 510" role="img" aria-labelledby="title desc">
   <title id="title">GitHub stats and activity</title>
-  <desc id="desc">Joined {joined}. {metrics_label}. {total} contributions in the last year. Current streak {current} days. Longest streak since joining {longest} days. Top languages {languages}.</desc>
+  <desc id="desc">Joined {joined}. {metrics_label}. {total} contributions in the last year. Current streak {current} days. Longest streak since joining {longest} days. Top languages {language_labels}.</desc>
   <style>
     .cell {{animation: sweep 10s ease var(--delay) infinite;}}
     @keyframes sweep {{0%, 100% {{opacity: .72;}} 7%, 80% {{opacity: 1;}}}}
     @media (prefers-reduced-motion: reduce) {{.cell {{animation: none;}}}}
   </style>
-  <rect width="920" height="366" rx="16" fill="#101827"/>
+  <rect width="920" height="510" rx="16" fill="#101827"/>
   <text x="38" y="42" fill="#f2ebff" font-size="19" font-family="sans-serif"
     font-weight="700">GitHub stats and activity</text>
   <text x="883" y="42" text-anchor="end" fill="#c9b1ed" font-family="monospace"
     font-size="14">Joined {joined}</text>
   <g font-family="monospace">{"".join(badges)}</g>
+  <rect x="38" y="130" width="469" height="154" rx="9" fill="#192337"/>
+  <rect x="520" y="130" width="362" height="154" rx="9" fill="#192337"/>
+  <g fill="#e5d3f8" font-family="system-ui,sans-serif" font-size="15" font-weight="650">
+    <text x="53" y="153">Monthly contributions</text>
+    <text x="539" y="153">Top languages in public projects</text>
+  </g>
+  {contribution_trend(days)}
+  <g fill="#d0c4e6" font-family="monospace" font-size="12">{language_chart(languages)}</g>
   <g fill="#e5d3f8" font-family="monospace" font-size="13">
-    <text x="38" y="151">{total:,} contributions in the last year</text>
-    <text x="457" y="151" text-anchor="middle">Current streak: {current} days</text>
-    <text x="883" y="151" text-anchor="end">Longest streak ever: {longest} days</text>
+    <text x="38" y="317">{total:,} contributions in the last year</text>
+    <text x="457" y="317" text-anchor="middle">Current streak: {current} days</text>
+    <text x="883" y="317" text-anchor="end">Longest streak ever: {longest} days</text>
   </g>
   <g fill="#baaccd" font-family="monospace" font-size="11">{"".join(markers)}</g>
   {"".join(squares)}
-  <text x="38" y="313" fill="#eddcff" font-family="sans-serif" font-size="15"
-    font-weight="700">Most-used languages in public projects</text>
-  <text x="38" y="339" fill="#c9b1ed" font-family="monospace" font-size="13">{languages}</text>
-  <text x="883" y="339" text-anchor="end" fill="#baaccd" font-family="monospace"
-    font-size="11">Grid shows the last 12 months</text>
+  <text x="38" y="490" fill="#baaccd" font-family="monospace"
+    font-size="11">GitHub public activity · Refreshed daily</text>
+  <text x="883" y="490" text-anchor="end" fill="#baaccd" font-family="monospace"
+    font-size="11">Less activity → More activity</text>
 </svg>
 '''
-    (ROOT / "assets" / "activity.svg").write_text(svg, encoding="utf-8")
+    (ROOT / "assets" / "github-stats.svg").write_text(svg, encoding="utf-8")
     print(f"Updated {len(days)} days with {total} total contributions")
 
 
