@@ -18,7 +18,7 @@
 
 ## Contributions
 
-[![GitHub activity, join date, streaks, and top languages.](assets/activity.svg)](https://github.com/rohith95-p#js-contribution-activity-description)
+[![GitHub stats and activity, including followers, public repositories, stars, forks, join date, streaks, and top languages.](assets/activity.svg)](https://github.com/rohith95-p#js-contribution-activity-description)
 
 I’m a B.Tech. AI/ML student at Universal AI University. I work with Python, FastAPI, PostgreSQL, pytest, and GitHub Actions.
 
