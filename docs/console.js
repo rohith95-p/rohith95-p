@@ -23,11 +23,9 @@ const responses = new Map([
     text: 'APIs and data: Python, FastAPI, PostgreSQL, Supabase\nAI: NVIDIA Nemotron via Nebius\nTesting: pytest and GitHub Actions\nTrading research: MQL5 and MetaTrader 5'
   }],
   ['contact', {
-    text: 'Connect through these public profiles.',
+    text: 'Message me on LinkedIn.',
     links: [
-      ['LinkedIn', 'https://www.linkedin.com/in/panduru-venkata-rohith-15440b333/'],
-      ['Hugging Face', 'https://huggingface.co/rohith-panduru'],
-      ['GitHub', 'https://github.com/rohith95-p']
+      ['LinkedIn', 'https://www.linkedin.com/in/panduru-venkata-rohith-15440b333/']
     ]
   }]
 ]);
