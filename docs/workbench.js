@@ -18,7 +18,8 @@ links.forEach(link => link.addEventListener('click', event => {
   event.preventDefault();
   history.pushState(null, '', link.href);
   showProject(link.dataset.projectLink);
-  document.getElementById('lab-title').focus();
+  document.getElementById('lab-title').focus({ preventScroll: true });
+  document.getElementById('lab').scrollIntoView({ behavior: 'instant' });
 }));
 window.addEventListener('popstate', () => {
   showProject(new URLSearchParams(location.search).get('project') || 'patchwright');
