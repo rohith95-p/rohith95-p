@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="296" viewBox="0 0 920 296" role="img" aria-labelledby="t d">
+  <title id="t">Rohith Panduru — Software Developer</title>
+  <desc id="d">The developer workbench. Explore three projects with interactive demos.</desc>
+  <defs>
+    <pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse">
+      <path d="M27 0H0V27" fill="none" stroke="#272d48"/>
+    </pattern>
+    <linearGradient id="wash" x2="1" y2="1">
+      <stop stop-color="#121a2b"/><stop offset="1" stop-color="#241c3b"/>
+    </linearGradient>
+    <linearGradient id="line">
+      <stop stop-color="#cbaaff"/><stop offset="1" stop-color="#8ce9cc"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="920" height="296" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="920" height="296" fill="url(#wash)"/>
+    <rect x="550" width="370" height="296" fill="url(#grid)" opacity=".8"/>
+    <g fill="none" stroke="#453962">
+      <circle cx="748" cy="148" r="99"/><circle cx="748" cy="148" r="71"/><circle cx="748" cy="148" r="44"/>
+      <path d="M599 148h298M748 10v274"/>
+    </g>
+    <path d="M647 213L697 119 751 160 809 78 858 128" fill="none" stroke="url(#line)" stroke-width="3"/>
+    <g fill="#e2c7ff"><circle cx="647" cy="213" r="5"/><circle cx="697" cy="119" r="5"/><circle cx="809" cy="78" r="5"/></g>
+    <circle cx="751" cy="160" r="12" fill="#1a2437" stroke="#8ce9cc" stroke-width="3"/>
+    <circle cx="858" cy="128" r="5" fill="#8ce9cc"/>
+    <circle cx="751" cy="160" r="19" fill="none" stroke="#8ce9cc" opacity=".35">
+      <animate attributeName="r" values="15;30;15" dur="5s" repeatCount="2"/>
+      <animate attributeName="opacity" values=".6;0;.6" dur="5s" repeatCount="2"/>
+    </circle>
+    <text x="44" y="66" fill="#c4a5f3" font-family="monospace" font-size="14" letter-spacing="2.2">SOFTWARE DEVELOPER</text>
+    <text x="41" y="131" fill="#f8f2ff" font-family="system-ui,sans-serif" font-weight="760" font-size="55">Rohith Panduru</text>
+    <text x="44" y="181" fill="#cbbdda" font-family="system-ui,sans-serif" font-size="20">Python services, AI tools, and research software</text>
+    <rect x="44" y="218" width="200" height="41" rx="20" fill="#e0c4ff"/>
+    <text x="144" y="244" text-anchor="middle" fill="#1e1531" font-family="system-ui,sans-serif" font-weight="720" font-size="14">Open the workbench →</text>
+  </g>
+</svg>

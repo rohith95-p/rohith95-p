@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="160" viewBox="0 0 260 160" role="img" aria-label="Patchwright">
+  <rect width="260" height="160" rx="12" fill="#141c2d"/>
+  <g transform="translate(24 9)" fill="none" stroke="#a88cf0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 28h40l20 31h31l28-31h49M23 95h46l16-14h66l18 14h22"/>
+      <circle cx="83" cy="59" r="7"/><circle cx="142" cy="28" r="7"/>
+      <path d="m101 69 7 7 15-17" stroke-width="3"/>
+  </g>
+  <text x="130" y="137" text-anchor="middle" fill="#f6f0ff" font-family="system-ui,sans-serif" font-size="17" font-weight="700">Patchwright</text>
+</svg>
