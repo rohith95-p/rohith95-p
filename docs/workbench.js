@@ -72,59 +72,20 @@ roleSelect.addEventListener('change', () => {
   netraOutput.querySelector('span').textContent = explanation;
 });
 
-const calendar = document.getElementById('calendar');
-const details = document.getElementById('activity-detail');
-const source = 'https://raw.githubusercontent.com/rohith95-p/rohith95-p/main/docs/activity.json';
-const dayFormat = new Intl.DateTimeFormat(undefined, {
-  dateStyle: 'long', timeZone: 'UTC'
+const goals = {
+  emergency: { name: 'Emergency fund', saved: 30000, target: 50000 },
+  education: { name: 'Education fund', saved: 120000, target: 300000 },
+  retirement: { name: 'Retirement fund', saved: 200000, target: 1000000 }
+};
+const goalSelect = document.getElementById('cyber-case');
+const currency = new Intl.NumberFormat('en-IN', {
+  style: 'currency', currency: 'INR', maximumFractionDigits: 0
 });
-
-async function readActivity(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error('Activity data unavailable');
-  const data = await response.json();
-  if (!Array.isArray(data.days) || !data.days.length) throw new Error('Empty activity data');
-  return data.days;
-}
-
-async function displayActivity() {
-  const days = await readActivity(source).catch(() => readActivity('activity.json'));
-  const beginning = new Date(days[0][0] + 'T00:00:00Z').getUTCDay();
-  const fragment = document.createDocumentFragment();
-  const total = days.reduce((sum, [, count]) => sum + count, 0);
-  document.getElementById('activity-count').textContent =
-    `${total.toLocaleString()} contributions displayed by GitHub`;
-  const buttons = days.map(([date, count, level], index) => {
-    const cell = document.createElement('button');
-    const label = `${dayFormat.format(new Date(date + 'T00:00:00Z'))} · ${count} ${count === 1 ? 'contribution' : 'contributions'}`;
-    const position = index + beginning;
-    cell.type = 'button';
-    cell.className = `day level-${level}`;
-    cell.style.gridRow = position % 7 + 1;
-    cell.style.gridColumn = Math.floor(position / 7) + 1;
-    cell.title = label;
-    cell.setAttribute('aria-label', label);
-    cell.tabIndex = index === days.length - 1 ? 0 : -1;
-    cell.addEventListener('focus', () => { details.textContent = label; });
-    cell.addEventListener('click', () => { details.textContent = label; });
-    fragment.append(cell);
-    return cell;
-  });
-  calendar.replaceChildren(fragment);
-  calendar.addEventListener('keydown', event => {
-    const offsets = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 };
-    const offset = offsets[event.key];
-    if (offset === undefined) return;
-    const current = buttons.indexOf(document.activeElement);
-    const next = buttons[current + offset];
-    if (!next) return;
-    event.preventDefault();
-    buttons[current].tabIndex = -1;
-    next.tabIndex = 0;
-    next.focus();
-  });
-}
-
-displayActivity().catch(() => {
-  details.textContent = 'The calendar is temporarily unavailable. View the activity on GitHub.';
+goalSelect.addEventListener('change', () => {
+  const {name, saved, target} = goals[goalSelect.value];
+  const percent = Math.round(saved / target * 100);
+  document.getElementById('goal-name').textContent = name;
+  document.getElementById('goal-progress').value = percent;
+  document.getElementById('goal-status').textContent =
+    percent + '% funded · ' + currency.format(saved) + ' of ' + currency.format(target);
 });

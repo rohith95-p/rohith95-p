@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="160" viewBox="0 0 260 160" role="img" aria-label="Cyber Creepers">
+  <rect width="260" height="160" rx="12" fill="#141c2d"/>
+  <g transform="translate(24 9)" fill="none" stroke="#f1ce91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="22" y="23" width="170" height="83" rx="10"/>
+      <path d="M22 42h170M95 57h77m-77 17h55m-55 16h36"/>
+      <circle cx="56" cy="73" r="17"/><path d="M56 56v17h17"/>
+  </g>
+  <text x="130" y="137" text-anchor="middle" fill="#f6f0ff" font-family="system-ui,sans-serif" font-size="17" font-weight="700">Cyber Creepers</text>
+</svg>

@@ -2,6 +2,11 @@ from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 ART = {
+    "cyber-creepers": ("#f1ce91", "Cyber Creepers", """
+      <rect x="22" y="23" width="170" height="83" rx="10"/>
+      <path d="M22 42h170M95 57h77m-77 17h55m-55 16h36"/>
+      <circle cx="56" cy="73" r="17"/><path d="M56 56v17h17"/>
+    """),
     "patchwright": ("#a88cf0", "Patchwright", """
       <path d="M23 28h40l20 31h31l28-31h49M23 95h46l16-14h66l18 14h22"/>
       <circle cx="83" cy="59" r="7"/><circle cx="142" cy="28" r="7"/>

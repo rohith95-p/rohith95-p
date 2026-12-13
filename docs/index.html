@@ -15,7 +15,7 @@
   <nav aria-label="Main">
     <a href="#gallery">Projects</a>
     <a href="#lab">Workbench</a>
-    <a href="#activity">Activity</a>
+    <a href="https://github.com/rohith95-p#contributions">Activity ↗</a>
     <a href="https://github.com/rohith95-p">GitHub ↗</a>
   </nav>
 </header>
@@ -32,12 +32,13 @@
         <path d="M240 0v400M0 200h480" stroke="#474665" stroke-dasharray="4 8" fill="none"/>
         <circle cx="240" cy="200" r="90" stroke="#504469" fill="none"/>
         <circle cx="240" cy="200" r="56" stroke="#504469" fill="none"/>
-        <path d="M98 314 240 200 240 83M240 200l140 0" stroke="#9e82c4" stroke-width="2" fill="none"/>
+        <path d="M98 314 240 200 240 83M240 200l140 0m-140 0 132 114" stroke="#9e82c4" stroke-width="2" fill="none"/>
         <circle cx="240" cy="200" r="9" fill="#d7b8f9"/>
       </svg>
       <a class="node patch" data-project-link="patchwright" href="?project=patchwright#lab">Patchwright</a>
       <a class="node trade" data-project-link="ultra-core" href="?project=ultra-core#lab">Ultra Core</a>
       <a class="node netra" data-project-link="netra" href="?project=netra#lab">NETRA</a>
+      <a class="node cyber" data-project-link="cyber-creepers" href="?project=cyber-creepers#lab">Cyber Creepers</a>
     </nav>
   </section>
   <section id="gallery" class="section" aria-labelledby="gallery-title">
@@ -61,6 +62,12 @@
         <p>Explore access decisions for a sample appointment. I led backend work for profiles, appointments and communications.</p>
         <div class="links"><a data-project-link="netra" href="?project=netra#lab">Try the access simulator →</a></div>
       </article>
+      <article class="card">
+        <a data-project-link="cyber-creepers" href="?project=cyber-creepers#lab"><img src="art/cyber-creepers.svg" alt="Try Cyber Creepers" width="260" height="160"></a>
+        <h3>Wealth planning</h3>
+        <p>My first hackathon project paired a React dashboard with goal tracking, quantitative risk analysis, and AI personas.</p>
+        <div class="links"><a data-project-link="cyber-creepers" href="?project=cyber-creepers#lab">Try the dashboard preview →</a></div>
+      </article>
     </div>
   </section>
   <section id="lab" class="section" aria-labelledby="lab-title">
@@ -69,6 +76,7 @@
       <a data-project-link="patchwright" aria-current="true" href="?project=patchwright#lab">Patchwright</a>
       <a data-project-link="ultra-core" href="?project=ultra-core#lab">Ultra Core</a>
       <a data-project-link="netra" href="?project=netra#lab">NETRA</a>
+      <a data-project-link="cyber-creepers" href="?project=cyber-creepers#lab">Cyber Creepers</a>
     </nav>
     <article data-project-panel="patchwright">
       <p class="section-copy">Patchwright · An annotated replay of a recorded bug fix and its checks.</p>
@@ -124,14 +132,26 @@ The choice function’s exception reaches the caller.</code></pre></div></articl
         <div id="netra-output" role="status"><strong>200 · Allowed</strong><span>A patient can read their own appointment.</span></div>
       </div>
     </article>
-  </section>
-  <section id="activity" class="section" aria-labelledby="activity-title">
-    <h2 id="activity-title">Contribution map</h2>
-    <p id="activity-count" class="section-copy">Days from the public GitHub profile.</p>
-    <div class="activity-frame">
-      <div class="activity-scroll"><div id="calendar" role="group" aria-label="Daily contribution counts"></div></div>
-      <div class="activity-meta"><span id="activity-detail" aria-live="polite">Select a day for details. Use the arrow keys to move between days.</span><a href="https://github.com/rohith95-p#js-contribution-activity-description">View on GitHub ↗</a></div>
-    </div>
+    <article data-project-panel="cyber-creepers" hidden>
+      <p class="section-copy">Cyber Creepers · A dashboard preview using fictional goal data.</p>
+      <div class="sandbox">
+        <div>
+          <h3>Track a savings goal</h3>
+          <p>Switch example goals and see how their targets and progress change in the dashboard.</p>
+          <label for="cyber-case">Sample goal</label>
+          <select id="cyber-case">
+            <option value="emergency">Emergency fund</option>
+            <option value="education">Education fund</option>
+            <option value="retirement">Retirement fund</option>
+          </select>
+        </div>
+        <div class="goal-preview">
+          <label for="goal-progress" id="goal-name">Emergency fund</label>
+          <progress id="goal-progress" max="100" value="60">60%</progress>
+          <output id="goal-status" for="cyber-case" aria-live="polite">60% funded · ₹30,000 of ₹50,000</output>
+        </div>
+      </div>
+    </article>
   </section>
 </main>
 <footer class="wrap foot">
