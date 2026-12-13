@@ -5,6 +5,8 @@
       <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg">
       <img alt="Hey, I'm Rohith Panduru. AI/ML engineering student." src="assets/profile-light.svg" width="1000">
     </picture>
+
+**[Explore the interactive project gallery](https://rohith95-p.github.io/rohith95-p/)** · [Try the Patchwright test replay](https://rohith95-p.github.io/rohith95-p/#lab)
   </a>
 </p>
 

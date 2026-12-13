@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Rohith Panduru’s AI engineering portfolio and interactive Patchwright replay.">
+<title>Rohith Panduru — Project Lab</title>
+<link rel="stylesheet" href="style.css">
+<script src="lab.js" defer></script>
+</head>
+<body>
+<header class="top wrap"><a class="wordmark" href="#top">Rohith Panduru</a><nav aria-label="Main"><a href="#lab">Replay</a><a href="#gallery">Projects</a><a href="https://github.com/rohith95-p">GitHub ↗</a></nav></header>
+<main id="top" class="wrap">
+<section class="hero" aria-labelledby="hero-title">
+<div><p class="label">AI ENGINEERING PORTFOLIO</p><h1 id="hero-title">See how the<br><em>work holds up.</em></h1><p class="intro">I build AI agents and Python systems. Explore three projects, then walk through how a bug fix was tested before it reached a pull request.</p><a class="cta" href="#lab">Open the Patchwright replay <span aria-hidden="true">↓</span></a></div>
+<div class="hero-art" aria-hidden="true"><div class="ring ring-a"></div><div class="ring ring-b"></div><div class="ring ring-c"></div><div class="core"></div><div class="axis x"></div><div class="axis y"></div></div>
+</section>
+<section id="lab" class="section" aria-labelledby="lab-title">
+<p class="label">INTERACTIVE CASE STUDY</p><h2 id="lab-title">Patchwright Replay</h2><p class="section-copy">Walk through the public Cachetools demo. This is an annotated replay of a recorded result.</p>
+<div class="replay">
+<div class="tablist" role="tablist" aria-label="Replay steps">
+<button type="button" id="tab-report" role="tab" aria-controls="panel-report" aria-selected="true">Bug report</button>
+<button type="button" id="tab-test" role="tab" aria-controls="panel-test" aria-selected="false" tabindex="-1">Regression test</button>
+<button type="button" id="tab-patch" role="tab" aria-controls="panel-patch" aria-selected="false" tabindex="-1">Patch</button>
+<button type="button" id="tab-proof" role="tab" aria-controls="panel-proof" aria-selected="false" tabindex="-1">CI evidence</button>
+</div>
+<article class="panel" id="panel-report" role="tabpanel" aria-labelledby="tab-report" tabindex="0"><div><p class="label">OBSERVED BEHAVIOR</p><h3>An empty cache raised the wrong exception.</h3><p>The cache’s custom choice function could run on an empty collection and leak its own exception. The public Cachetools issue provides the expected behavior.</p></div><div class="terminal"><span class="terminal-head">Expected error</span><pre><code>RRCache.popitem()
+→ KeyError</code></pre></div></article>
+<article class="panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test" tabindex="0" hidden><div><p class="label">REPRODUCTION</p><h3>Use the same test on both revisions.</h3><p>The test calls <code>popitem()</code> on an empty cache configured with a custom choice function. Switch revisions to see the recorded comparison.</p><div class="compare" role="group" aria-label="Revision"><button type="button" data-result="before" aria-pressed="true">Before patch</button><button type="button" data-result="after" aria-pressed="false">After patch</button></div></div><div class="terminal"><span class="terminal-head">Same regression test</span><pre id="test-result" aria-live="polite"><code><span class="failure">FAIL</span>
+The choice function’s exception reaches the caller.</code></pre></div></article>
+<article class="panel" id="panel-patch" role="tabpanel" aria-labelledby="tab-patch" tabindex="0" hidden><div><p class="label">PROPOSED CHANGE</p><h3>Check for an empty cache first.</h3><p>The agent added the guard before the choice function runs. The regression test checks the specific behavior that changed.</p></div><div class="terminal"><span class="terminal-head">Simplified patch</span><pre><code>if not self.__keys:
+    raise KeyError("cache is empty")</code></pre></div></article>
+<article class="panel" id="panel-proof" role="tabpanel" aria-labelledby="tab-proof" tabindex="0" hidden><div><p class="label">PUBLIC EVIDENCE</p><h3>Check the actual pull request.</h3><p>The regression test passed after the patch, and the demo pull request shows the GitHub checks. The change remains an open demonstration on a Cachetools snapshot.</p><a href="https://github.com/rohith95-p/cachetools-bugfix-demo/pull/1">Inspect the pull request ↗</a></div><div class="terminal"><span class="terminal-head">Recorded final CI checks</span><pre><code><span class="success">22 of 22 passed</span></code></pre></div></article>
+<div class="replay-footer"><button type="button" id="prev" disabled>← Previous</button><span id="step" aria-live="polite">Step 1 of 4</span><button type="button" id="next">Next →</button></div>
+</div>
+</section>
+<section id="gallery" class="section" aria-labelledby="gallery-title">
+<p class="label">SELECTED WORK</p><h2 id="gallery-title">Project gallery</h2>
+<div class="cards">
+<article class="card patch"><p class="label">SOFTWARE REPAIR</p><h3>Patchwright</h3><p>Independent checks for model-proposed fixes. Evaluated on a 20-bug toy benchmark, with 18 verified fixes.</p><details><summary>How it works</summary><p>Nemotron via Nebius proposes a patch. The harness checks the new regression test, the existing suite, and code quality.</p></details><a href="https://github.com/rohith95-p/patchwright">Explore the repository ↗</a></article>
+<article class="card trade"><p class="label">TRADING RESEARCH</p><h3>Ultra Core</h3><p>An MT5 research pipeline for XAUUSD strategy backtests and demo execution.</p><details><summary>How it works</summary><p>Reconciles native fills against bid and ask ticks. Compares trading-cost assumptions and monitors demo safeguards with Telegram alerts.</p></details></article>
+<article class="card netra"><p class="label">HEALTHCARE PROTOTYPE</p><h3>NETRA</h3><p>A FastAPI backend for profiles, appointments and communication.</p><details><summary>How it works</summary><p>Supabase and PostgreSQL manage records. JWT and row-level security control access, and WebSockets provide real-time updates.</p></details></article>
+</div>
+</section>
+</main>
+<footer class="wrap foot"><span>Rohith Panduru</span><a href="https://www.linkedin.com/in/panduru-venkata-rohith-15440b333/">LinkedIn ↗</a></footer>
+</body>
+</html>
