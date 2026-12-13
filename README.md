@@ -1,4 +1,4 @@
-[![Rohith Panduru, software developer. Open the workbench.](assets/workbench.svg)](https://rohith95-p.github.io/rohith95-p/)
+[![Rohith Panduru, software developer. Animated Patchwright regression test and CI replay.](assets/patchwright-replay.svg)](https://rohith95-p.github.io/rohith95-p/?project=patchwright#lab)
 
 [**Project gallery**](#project-gallery) · [**Try the demos**](https://rohith95-p.github.io/rohith95-p/#lab) · [**Contribution map**](#contributions) · [**LinkedIn**](https://www.linkedin.com/in/panduru-venkata-rohith-15440b333/) · [**Hugging Face**](https://huggingface.co/rohith-panduru)
 
