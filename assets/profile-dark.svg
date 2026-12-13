@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="264" viewBox="0 0 1000 264" role="img" aria-labelledby="title desc">
   <title id="title">Hey, I'm Rohith Panduru</title>
-  <desc id="desc">AI/ML engineering student. Python backends, AI agents, and evaluation.</desc>
+  <desc id="desc">Software developer and AI/ML student.</desc>
   <defs>
     <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#2B5762" opacity=".52"/></pattern>
     <clipPath id="reveal"><rect class="reveal" x="50" y="160" width="580" height="40"/></clipPath>
@@ -17,7 +17,7 @@
   <g font-family="system-ui, sans-serif">
     <text x="51" y="65" fill="#65E2CF" font-family="monospace" font-weight="bold" font-size="16" letter-spacing="2">AI / ML ENGINEERING STUDENT</text>
     <text x="49" y="126" fill="#F4F8FC" font-size="54" font-weight="700">Hey, I'm Rohith Panduru</text>
-    <text x="52" y="187" fill="#B8C9D9" font-family="monospace" font-size="22" clip-path="url(#reveal)">Python backends · AI agents · Evaluation</text>
+    <text x="52" y="187" fill="#B8C9D9" font-family="monospace" font-size="22" clip-path="url(#reveal)">Software Developer</text>
   </g>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <rect x="734" y="73" width="164" height="119" rx="14" fill="#101721" stroke="#2D3C4B" stroke-width="2"/>

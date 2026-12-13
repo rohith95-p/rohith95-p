@@ -1,18 +1,18 @@
 <p align="center">
-  <a href="#selected-projects">
+  <a href="https://rohith95-p.github.io/rohith95-p/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg">
-      <img alt="Hey, I'm Rohith Panduru. AI/ML engineering student." src="assets/profile-light.svg" width="1000">
+      <img alt="Rohith Panduru, software developer." src="assets/profile-light.svg" width="1000">
     </picture>
-
-**[Explore the interactive project gallery](https://rohith95-p.github.io/rohith95-p/)** · [Try the Patchwright test replay](https://rohith95-p.github.io/rohith95-p/#lab)
   </a>
 </p>
 
+**[Explore the interactive project gallery](https://rohith95-p.github.io/rohith95-p/)** · [Try the Patchwright test replay](https://rohith95-p.github.io/rohith95-p/#lab)
+
 **Explore** · [Projects](#selected-projects) · [Tech stack](#what-i-work-with) · [Coursework](#selected-coursework) · [Contributions](https://github.com/rohith95-p#js-contribution-activity-description)
 
-I’m Rohith, a B.Tech. AI/ML student at Universal AI University. I build Python services and AI agents, then test how they behave when the inputs, tools, or assumptions change.
+I’m a software developer and B.Tech. AI/ML student at Universal AI University. My projects include a healthcare API, a tool that tests its own bug fixes, and a trading research platform.
 
 [LinkedIn](https://www.linkedin.com/in/panduru-venkata-rohith-15440b333/) · [GitHub demo PR](https://github.com/rohith95-p/cachetools-bugfix-demo/pull/1) · [Hugging Face](https://huggingface.co/rohith-panduru)
 
@@ -43,9 +43,10 @@ Led backend work on FastAPI services for profiles, appointments and communicatio
 
 ## What I work with
 
-- **AI and data** · Python, TensorFlow/Keras, scikit-learn, RAG and agent evaluation
+- **AI and data** · Python, TensorFlow/Keras, scikit-learn, retrieval-augmented generation
 - **Backend** · FastAPI, PostgreSQL, Supabase and WebSockets
-- **Verification** · pytest, GitHub Actions, MQL5 and native MT5 tests
+- **Testing and CI** · pytest and GitHub Actions
+- **Trading research** · MQL5 and MetaTrader 5
 
 ## Selected coursework
 
