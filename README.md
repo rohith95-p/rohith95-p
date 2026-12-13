@@ -32,6 +32,6 @@
 
 I’m a software developer and B.Tech. AI/ML student at Universal AI University. I’m interested in internships where I can build Python services or AI tools.
 
-[**Message me on LinkedIn ↗**](https://www.linkedin.com/in/panduru-venkata-rohith-15440b333/)
+[**Message me on LinkedIn ↗**](https://www.linkedin.com/in/panduru-venkata-rohith-15440b333/) · [**rohith.panduru@universalai.in**](mailto:rohith.panduru@universalai.in)
 
 [Harvard CS50 AI with Python](https://cs50.harvard.edu/certificates/cda13513-f791-465b-b71e-88b741f9aa80) · [Hugging Face Agents Course](https://huggingface.co/datasets/agents-course/final-certificates/resolve/main/certificates/rohith-panduru/2026-11-26.png)

@@ -23,9 +23,10 @@ const responses = new Map([
     text: 'APIs and data: Python, FastAPI, PostgreSQL, Supabase\nAI: NVIDIA Nemotron via Nebius\nTesting: pytest and GitHub Actions\nTrading research: MQL5 and MetaTrader 5'
   }],
   ['contact', {
-    text: 'Message me on LinkedIn.',
+    text: 'Message me on LinkedIn or email me at Universal AI University.',
     links: [
-      ['LinkedIn', 'https://www.linkedin.com/in/panduru-venkata-rohith-15440b333/']
+      ['LinkedIn', 'https://www.linkedin.com/in/panduru-venkata-rohith-15440b333/'],
+      ['University email', 'mailto:rohith.panduru@universalai.in']
     ]
   }]
 ]);
