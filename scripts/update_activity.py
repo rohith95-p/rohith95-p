@@ -148,8 +148,11 @@ def read_calendar(query=""):
                       headers={"User-Agent": "rohith95-p-public-portfolio"})
     with urlopen(request, timeout=30) as response:
         calendar.feed(response.read().decode())
-    if not 360 <= len(calendar.days) <= 370 or calendar.days.keys() != calendar.counts.keys():
-        raise RuntimeError("GitHub did not provide a complete contribution calendar")
+    if not 360 <= len(calendar.days) <= 371 or calendar.days.keys() != calendar.counts.keys():
+        raise RuntimeError(
+            f"GitHub did not provide a complete contribution calendar "
+            f"(days={len(calendar.days)}, counts={len(calendar.counts)})"
+        )
 
     return sorted((day, calendar.counts[key], level)
                   for key, (day, level) in calendar.days.items())
